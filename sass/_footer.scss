@@ -1,0 +1,210 @@
+@use "mixin" as m;
+@use "variables" as v;
+
+/* ======================
+FOOTER
+====================== */
+
+.footer {
+
+    padding: 120px 24px 80px;
+
+    background: #020202;
+
+    border-top:
+        1px solid rgba(255, 255, 255, .05);
+
+    text-align: center;
+
+    @include m.sp {
+
+        padding: 90px 20px 60px;
+    }
+}
+
+/* ======================
+LOGO
+====================== */
+
+.footer-logo {
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: clamp(20px, 2.5vw, 30px);
+
+    font-weight: 600;
+
+    letter-spacing: 0.12em;
+
+    color: v.$main-color;
+
+    margin-bottom: 12px;
+
+    text-shadow:
+        0 0 10px rgba(0, 240, 255, .8),
+        0 0 30px rgba(0, 240, 255, .35);
+
+    @include m.sp {
+
+        font-size: 28px;
+
+        line-height: 1.4;
+    }
+}
+
+/* ======================
+NAV
+====================== */
+
+.footer-nav {
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 34px;
+
+    margin-bottom: 50px;
+
+    @include m.sp {
+
+        gap: 18px;
+
+        margin-bottom: 40px;
+    }
+
+    a {
+
+        position: relative;
+
+        font-size: 12px;
+
+        letter-spacing: .16em;
+
+        color:
+            rgba(255, 255, 255, .72);
+
+        text-decoration: none;
+
+        transition: .3s;
+
+        @include m.sp {
+
+            font-size: 10px;
+
+            letter-spacing: .12em;
+        }
+
+        &:hover {
+
+            color: #00F0FF;
+        }
+    }
+}
+
+/* ======================
+LINE
+====================== */
+
+.footer-line {
+
+    width: 120px;
+    height: 1px;
+
+    margin: 0 auto 40px;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            #00F0FF,
+            transparent);
+
+    @include m.sp {
+
+        width: 90px;
+
+        margin-bottom: 32px;
+    }
+}
+
+/* ======================
+COPY
+====================== */
+
+.footer-copy {
+
+    margin-bottom: 50px;
+
+    font-size: 12px;
+
+    letter-spacing: .14em;
+
+    color:
+        rgba(255, 255, 255, .4);
+
+    @include m.sp {
+
+        font-size: 10px;
+
+        line-height: 1.8;
+
+        margin-bottom: 36px;
+    }
+}
+
+/* ======================
+TOP BUTTON
+====================== */
+
+.footer-top {
+
+    width: 54px;
+    height: 54px;
+
+    margin: 0 auto;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 16px;
+
+    border:
+        1px solid rgba(0, 240, 255, .35);
+
+    background:
+        rgba(255, 255, 255, .02);
+
+    color: #00F0FF;
+
+    text-decoration: none;
+
+    font-size: 20px;
+
+    transition: .4s;
+
+    @include m.sp {
+
+        width: 48px;
+        height: 48px;
+
+        font-size: 18px;
+
+        border-radius: 14px;
+    }
+
+    &:hover {
+
+        transform: translateY(-4px);
+
+        background:
+            rgba(0, 240, 255, .08);
+
+        box-shadow:
+            0 0 24px rgba(0, 240, 255, .25);
+    }
+}

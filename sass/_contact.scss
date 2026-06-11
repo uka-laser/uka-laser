@@ -1,0 +1,522 @@
+@use "mixin" as m;
+@use "variables" as v;
+
+/* ======================
+CONTACT
+====================== */
+
+.contact {
+
+    position: relative;
+
+    padding: 180px 24px 140px;
+
+    background: #050505;
+
+    overflow: hidden;
+
+    @include m.sp {
+
+        padding: 120px 20px;
+    }
+
+    &::before {
+
+        content: "";
+
+        position: absolute;
+
+        top: 50%;
+        left: 50%;
+
+        width: 700px;
+        height: 700px;
+
+        background:
+            radial-gradient(rgba(0, 240, 255, .12),
+                transparent 70%);
+
+        transform: translate(-50%, -50%);
+
+        filter: blur(120px);
+
+        z-index: 0;
+
+        @include m.sp {
+
+            width: 420px;
+            height: 420px;
+        }
+    }
+}
+
+/* ======================
+HEADER
+====================== */
+
+.contact-header {
+
+    position: relative;
+
+    z-index: 2;
+
+    text-align: center;
+
+    margin-bottom: 70px;
+
+    @include m.sp {
+
+        margin-bottom: 50px;
+    }
+
+    .en {
+
+        font-size: 16px;
+
+        letter-spacing: .45em;
+
+        color: #00F0FF;
+
+        margin-bottom: 18px;
+
+        text-shadow:
+            0 0 12px rgba(0, 240, 255, .35);
+
+        @include m.sp {
+
+            font-size: 13px;
+
+            letter-spacing: .35em;
+        }
+    }
+
+    h2 {
+
+        font-size: clamp(26px, 3vw, 42px);
+
+        font-weight: 300;
+
+        letter-spacing: .14em;
+
+        line-height: 1.5;
+
+        color: rgba(255, 255, 255, .88);
+
+        text-shadow:
+            0 0 20px rgba(0, 240, 255, .06);
+
+        margin-bottom: 24px;
+
+        @include m.sp {
+
+            font-size: 24px;
+
+            line-height: 1.6;
+
+            margin-bottom: 18px;
+        }
+    }
+}
+
+
+
+
+
+.line-contact {
+
+    position: relative;
+    z-index: 2;
+
+    text-align: center;
+
+    margin-bottom: 50px;
+}
+
+.line-sub {
+
+    color: rgba(255, 255, 255, .75);
+
+    margin-bottom: 20px;
+
+    font-size: 15px;
+
+    line-height: 1.8;
+}
+
+.line-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 100%;
+    max-width: 420px;
+
+    height: 72px;
+
+    background: #06C755;
+
+    color: #fff;
+
+    border-radius: 16px;
+
+    text-decoration: none;
+
+    font-weight: 700;
+
+    font-size: 16px;
+
+    transition: .3s;
+
+    i {
+        font-size: 26px;
+    }
+
+    &:hover {
+
+        transform: translateY(-4px);
+
+        box-shadow:
+            0 0 30px rgba(6, 199, 85, .4);
+    }
+}
+
+
+.contact-divider {
+
+    text-align: center;
+
+    margin: 40px 0;
+
+    color: rgba(255, 255, 255, .6);
+
+    letter-spacing: .15em;
+
+    font-size: 13px;
+}
+
+/* ======================
+FORM BOX
+====================== */
+
+.contact-box {
+
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 760px;
+
+    margin: 0 auto;
+
+    padding: 60px;
+
+    background:
+        rgba(255, 255, 255, .03);
+
+    border:
+        1px solid rgba(0, 240, 255, .18);
+
+    backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 0 80px rgba(0, 240, 255, .08);
+
+    border-radius: 32px;
+
+    @include m.sp {
+
+        padding: 36px 24px;
+
+        border-radius: 24px;
+    }
+}
+
+/* ======================
+FORM
+====================== */
+
+.contact-form {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 28px;
+
+    @include m.sp {
+
+        gap: 22px;
+    }
+}
+
+/* ======================
+ROW
+====================== */
+
+.form-row {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 24px;
+
+    @include m.sp {
+
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+    }
+}
+
+/* ======================
+GROUP
+====================== */
+
+.form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    @include m.sp {
+
+        gap: 10px;
+    }
+
+    label {
+
+        font-size: 12px;
+
+        letter-spacing: .15em;
+
+        color: #00F0FF;
+
+        @include m.sp {
+
+            font-size: 11px;
+        }
+    }
+
+    input,
+    textarea {
+
+        width: 100%;
+
+        padding: 18px 20px;
+
+        background:
+            rgba(255, 255, 255, .04);
+
+        border:
+            1px solid rgba(255, 255, 255, .08);
+
+        color: white;
+
+        font-size: 14px;
+
+        outline: none;
+
+        transition: .4s;
+
+        border-radius: 14px;
+
+        @include m.sp {
+
+            padding: 16px 16px;
+
+            font-size: 13px;
+
+            border-radius: 12px;
+        }
+
+        &:focus {
+
+            border-color: #00F0FF;
+
+            box-shadow:
+                0 0 20px rgba(0, 240, 255, .15);
+        }
+    }
+
+    textarea {
+
+        height: 180px;
+
+        resize: none;
+
+        @include m.sp {
+
+            height: 150px;
+        }
+    }
+}
+
+/* ======================
+BUTTON
+====================== */
+
+.contact-btn-main {
+
+    height: 64px;
+
+    border: none;
+
+    background: #00F0FF;
+
+    color: #000;
+
+    font-size: 15px;
+
+    letter-spacing: .12em;
+
+    cursor: pointer;
+
+    transition: .4s;
+
+    border-radius: 14px;
+
+    margin-top: 10px;
+
+    @include m.sp {
+
+        height: 56px;
+
+        font-size: 13px;
+
+        border-radius: 12px;
+    }
+
+    &:hover {
+
+        transform: translateY(-4px);
+
+        box-shadow:
+            0 0 40px rgba(0, 240, 255, .45);
+    }
+}
+
+
+/* ======================
+FIXED LINE BUTTON
+====================== */
+
+.fixed-line-btn {
+
+    position: fixed;
+
+    right: 32px;
+    bottom: 32px;
+
+    z-index: 9999;
+
+    text-decoration: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 64px;
+
+    border-radius: 50%;
+
+    background: rgba(5, 5, 5, .92);
+
+    border: 2px solid #06C755;
+
+    backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 0 10px rgba(6, 199, 85, .35),
+        0 0 20px rgba(6, 199, 85, .15);
+    transition: .35s ease;
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(20px);
+
+    transition: .4s ease;
+
+    &.show {
+
+        opacity: 1;
+
+        visibility: visible;
+
+        transform: translateY(0);
+    }
+
+    i {
+
+        font-size: 30px;
+
+        color: #06C755;
+    }
+
+    &:hover {
+
+        transform: scale(1.08);
+
+        box-shadow:
+            0 0 15px rgba(6, 199, 85, .6),
+            0 0 35px rgba(6, 199, 85, .3);
+    }
+}
+
+.line-label {
+
+    display: none;
+}
+
+/* ======================
+SP
+====================== */
+
+@media (max-width:768px) {
+
+    .fixed-line-btn {
+
+        width: 54px;
+        height: 54px;
+
+        right: 16px;
+        bottom: 16px;
+    }
+
+    .fixed-line-btn i {
+
+        font-size: 24px;
+    }
+
+    .line-label {
+
+        display: none;
+    }
+}
+
+/* ======================
+ANIMATION
+====================== */
+
+@keyframes lineFloat {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}

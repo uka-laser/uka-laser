@@ -1,0 +1,728 @@
+@use "mixin" as m;
+@use "variables" as v;
+
+/* ======================
+PLAN SECTION
+====================== */
+
+.plan {
+    position: relative;
+
+    padding: 140px clamp(24px, 6vw, 100px);
+
+    background: #050505;
+
+    overflow: hidden;
+
+    @include m.sp {
+        padding: 70px 16px 75px;
+    }
+
+    @media (max-width: 480px) {
+        padding: 60px 12px 80px;
+    }
+}
+
+/* ======================
+HEADER
+====================== */
+
+.plan-header {
+
+    text-align: center;
+
+    margin-bottom: 90px;
+
+    @include m.sp {
+        margin-bottom: 12px;
+
+    }
+
+    .en {
+
+        font-size: 16px;
+
+        letter-spacing: .45em;
+
+        color: #00F0FF;
+
+        margin-bottom: 18px;
+
+        text-shadow:
+            0 0 12px rgba(0, 240, 255, .35);
+
+        @include m.sp {
+            font-size: 11px;
+            letter-spacing: .35em;
+            margin-bottom: 2px;
+
+        }
+    }
+
+    h2 {
+
+        font-size: clamp(26px, 3vw, 42px);
+
+        font-weight: 300;
+
+        letter-spacing: .14em;
+
+        line-height: 1.5;
+
+        color: rgba(255, 255, 255, .88);
+
+        text-shadow:
+            0 0 20px rgba(0, 240, 255, .06);
+
+        @include m.sp {
+            font-size: 20px;
+        }
+    }
+}
+
+/* ======================
+GRID
+====================== */
+
+.plan-grid {
+
+    max-width: 1100px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 28px;
+
+    @media (max-width: 900px) {
+
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ======================
+CARD
+====================== */
+
+.plan-card {
+
+    position: relative;
+
+    min-height: 720px;
+
+    padding: 48px 42px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    background:
+        linear-gradient(180deg,
+            rgba(255, 255, 255, .04),
+            rgba(255, 255, 255, .02));
+
+    border: 1px solid rgba(0, 240, 255, .16);
+
+    backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 0 24px rgba(0, 240, 255, .04);
+
+    opacity: 0;
+
+    transform: translateY(60px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color .4s ease,
+        box-shadow .4s ease;
+
+    will-change: transform, opacity;
+
+    @media (max-width: 900px) {
+
+        min-height: auto;
+    }
+
+    @include m.sp {
+        padding: 26px 22px;
+    }
+
+    @media (max-width: 480px) {
+        padding: 24px 18px;
+    }
+
+    &.show {
+
+        opacity: 1 !important;
+
+        transform: translateY(0) !important;
+    }
+
+    &.show:hover {
+
+        transform: none !important;
+
+        border-color: rgba(0, 240, 255, .45);
+
+        box-shadow:
+            0 0 40px rgba(0, 240, 255, .12);
+    }
+
+    h3 {
+
+        font-size: 34px;
+
+        line-height: 1.55;
+
+        font-weight: 500;
+
+        color: white;
+
+        margin-bottom: 24px;
+        word-break: keep-all;
+        overflow-wrap: break-word;
+
+        @include m.sp {
+            font-size: 22px;
+            line-height: 1.4;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 480px) {
+            font-size: 18px;
+            white-space: normal;
+            word-break: break-word;
+        }
+    }
+
+    ul {
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 18px;
+
+        margin-bottom: auto;
+
+        @include m.sp {
+            // 💡 ここも適度な広さに戻して見やすさ優先
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+    }
+
+    li {
+
+        position: relative;
+
+        padding-left: 24px;
+
+        color: rgba(255, 255, 255, .74);
+
+        line-height: 1.8;
+
+        @media (max-width: 480px) {
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        &::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: 10px;
+            left: 0;
+
+            width: 8px;
+            height: 8px;
+
+            border-radius: 50%;
+
+            background: #00F0FF;
+
+            box-shadow:
+                0 0 12px rgba(0, 240, 255, .8);
+
+            @include m.sp {
+                top: 8px;
+                width: 6px;
+                height: 6px;
+            }
+        }
+    }
+}
+
+/* ======================
+FEATURED
+====================== */
+
+.plan-card.featured {
+
+    .plan-btn.sub {
+
+        box-shadow:
+            0 0 40px rgba(0, 240, 255, .45);
+
+        background:
+            linear-gradient(135deg,
+                #00F0FF,
+                #5FF8FF);
+    }
+}
+
+.plan-number {
+
+    font-size: 46px;
+
+    font-family: "Orbitron", sans-serif;
+
+    color: rgba(255, 255, 255, .22);
+
+    margin-bottom: 36px;
+}
+
+.recommend {
+
+    position: absolute;
+
+    top: 28px;
+    right: 28px;
+
+    font-size: 11px;
+
+    letter-spacing: .24em;
+
+    color: #00F0FF;
+
+    @include m.sp {
+        top: 24px;
+        right: 22px;
+        font-size: 10px;
+    }
+}
+
+/* ======================
+TEXT & PRICE
+====================== */
+
+.plan-label {
+
+    font-size: 14px;
+
+    letter-spacing: .3em;
+
+    font-family: "Orbitron", sans-serif;
+
+    color: #00F0FF;
+
+    margin-bottom: 22px;
+
+    @include m.sp {
+        font-size: 12px;
+        margin-bottom: 12px;
+    }
+}
+
+.plan-text {
+
+    font-size: 15px;
+
+    line-height: 2;
+
+    color: rgba(255, 255, 255, .62);
+
+    margin-bottom: 42px;
+    overflow-wrap: break-word;
+
+    @include m.sp {
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 24px;
+    }
+}
+
+.price {
+
+    font-size: 56px;
+
+    line-height: 1;
+
+    font-family: "Orbitron", sans-serif;
+
+    font-weight: 700;
+
+    color: white;
+
+    margin-bottom: 42px;
+
+    @include m.sp {
+        font-size: 38px;
+        margin-bottom: 20px;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 34px;
+    }
+
+    span {
+
+        font-size: 18px;
+
+        @include m.sp {
+            font-size: 15px;
+        }
+    }
+}
+
+.price-note {
+
+    margin-top: -20px;
+
+    margin-bottom: 42px;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+    color: rgba(255, 255, 255, .38);
+
+    letter-spacing: .04em;
+
+    @include m.sp {
+        margin-top: -14px;
+        margin-bottom: 24px;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+}
+
+/* ======================
+BUTTONS
+====================== */
+
+.plan-buttons {
+
+    margin-top: 36px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 14px;
+
+    @include m.sp {
+        margin-top: 14px;
+        gap: 10px;
+    }
+}
+
+.plan-btn {
+
+    height: 62px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-decoration: none;
+
+    border: 1px solid rgba(255, 255, 255, .14);
+
+    color: white;
+
+    font-size: 13px;
+
+    letter-spacing: .18em;
+
+    font-weight: 600;
+
+    transition: .35s ease;
+
+    @include m.sp {
+        height: 50px;
+        font-size: 12px;
+    }
+
+    &:hover {
+
+        border-color: #00F0FF;
+
+        background: rgba(0, 240, 255, .08);
+
+        box-shadow:
+            0 0 24px rgba(0, 240, 255, .14);
+    }
+
+    &.sub {
+
+        background: #00F0FF;
+
+        color: #000;
+
+        border-color: #00F0FF;
+
+        box-shadow:
+            0 0 24px rgba(0, 240, 255, .25);
+
+        &:hover {
+
+            transform: translateY(-2px);
+
+            background: #5FF8FF;
+
+            box-shadow:
+                0 0 36px rgba(0, 240, 255, .45);
+        }
+    }
+
+    &.glow {
+
+        background: #00F0FF;
+
+        color: #000;
+
+        box-shadow:
+            0 0 28px rgba(0, 240, 255, .24);
+    }
+}
+
+/* ======================
+PLAN SLIDER SP
+====================== */
+
+@media (max-width: 768px) {
+
+    .plan-grid {
+
+        display: flex !important;
+        overflow-x: auto;
+        gap: 16px;
+        padding: 0 24px 10px 16px;
+        scroll-snap-type: x mandatory;
+    }
+
+    .plan-grid::-webkit-scrollbar {
+
+        display: none;
+    }
+
+    .plan-card {
+
+        flex: 0 0 96%;
+        width: 96%;
+        box-sizing: border-box;
+        scroll-snap-align: center;
+    }
+}
+
+/* ======================
+VIDEO MODAL
+====================== */
+
+.video-modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0, 0, 0, .88);
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition: .4s ease;
+
+    z-index: 99999;
+}
+
+.video-modal.active {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    pointer-events: auto;
+}
+
+.video-wrap {
+
+    width: min(1000px, 90%);
+
+    aspect-ratio: 16 / 9;
+}
+
+.video-wrap iframe {
+
+    width: 100%;
+
+    height: 100%;
+
+    border: 0;
+
+    border-radius: 12px;
+
+    display: block;
+}
+
+
+
+.video-close {
+
+    position: absolute;
+
+    top: 40px;
+    right: 40px;
+
+    width: 50px;
+    height: 50px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, .1);
+
+    color: white;
+
+    font-size: 28px;
+
+    cursor: pointer;
+
+    z-index: 10;
+}
+
+/* ======================
+PLAN ARROW (下部固定・限界調整版)
+====================== */
+
+.plan-arrow {
+
+    display: none;
+
+    @media (max-width: 768px) {
+
+        display: flex;
+        position: absolute;
+        top: auto;
+        bottom: 8px;
+
+        transform: none;
+
+        width: 42px;
+        height: 42px;
+
+        border-radius: 50%;
+
+        border: 1px solid rgba(0, 240, 255, .3);
+
+        background: rgba(8, 14, 26, .85);
+
+        backdrop-filter: blur(10px);
+
+        z-index: 20;
+
+        justify-content: center;
+        align-items: center;
+
+        cursor: pointer;
+
+        transition: .3s ease;
+    }
+
+    span {
+
+        width: 8px;
+        height: 8px;
+
+        border-top: 2px solid white;
+        border-right: 2px solid white;
+    }
+
+    &:hover {
+
+        border-color: #00F0FF;
+
+        box-shadow:
+            0 0 20px rgba(0, 240, 255, .5);
+    }
+}
+
+.prev-plan {
+    @media (max-width: 768px) {
+        left: calc(50% - 56px);
+    }
+
+    span {
+
+        transform: rotate(-135deg);
+    }
+}
+
+.next-plan {
+    @media (max-width: 768px) {
+        right: calc(50% - 56px);
+    }
+
+    span {
+
+        transform: rotate(45deg);
+    }
+}
+
+
+/* ======================
+PAGINATION
+====================== */
+
+.plan-pagination {
+
+    display: none;
+
+    @media (max-width: 768px) {
+
+        display: flex;
+
+        justify-content: center;
+
+        gap: 10px;
+
+        margin-top: 24px;
+    }
+
+    span {
+
+        width: 8px;
+        height: 8px;
+
+        border-radius: 50%;
+
+        background: rgba(255, 255, 255, .25);
+
+        transition: .3s ease;
+    }
+
+    span.active {
+
+        background: #00F0FF;
+
+        box-shadow:
+            0 0 12px rgba(0, 240, 255, .8);
+    }
+}

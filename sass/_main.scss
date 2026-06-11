@@ -1,0 +1,231 @@
+@use "mixin" as m;
+@use "variables" as v;
+
+// ==========================================
+// 1. HERO全体と背景動画の設定
+// ==========================================
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    padding-top: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #111;
+
+    // ★スマホ時のみ、レーザー動画の下半分に薄い黒グラデーションをかけて文字をクッキリさせる
+    @media (max-width: 767px) {
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.3) 50%, transparent 100%);
+            z-index: 5; 
+            pointer-events: none;
+        }
+    }
+}
+
+#bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+
+    @media (max-width: 767px) {
+        width: 100vw;
+        height: 100vh;
+    }
+}
+
+// ==========================================
+// 2. PC・スマホのタイトル表示切り替え
+// ==========================================
+.hero-title-pc {
+    display: block;
+}
+
+.hero-title-sp {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .hero-title-pc {
+        display: none;
+    }
+    // ここでの.hero-title-spの設定は不要になったため削除（下のhero-text内で一括管理します）
+}
+
+// ==========================================
+// 3. テキストエリア（文字の配置・サイズ）
+// ==========================================
+.hero-text {
+    position: absolute;
+    left: 60px;
+    bottom: 240px;
+    color: white;
+    z-index: 10;
+
+    // 【PC版】の共通タイトル設定
+    h2 {
+        font-family: "Orbitron", sans-serif;
+        font-size: clamp(28px, 4vw, 56px);
+        line-height: 1.2;
+        letter-spacing: 0.08em;
+        font-weight: 300;
+        text-transform: uppercase;
+        text-shadow:
+            0 0 5px #00F0FF,
+            0 0 10px #00F0FF,
+            0 0 20px #00F0FF,
+            0 0 40px rgba(0, 240, 255, 0.8);
+    }
+
+    // 【PC版】のサブテキスト設定
+    p {
+        margin-top: 20px;
+        margin-bottom: 40px;
+        font-family: "Orbitron", sans-serif;
+        font-size: 16px;
+        letter-spacing: 0.4em;
+        color: #d9d9d9;
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    }
+
+    // ------------------------------------------
+    // ★【スマホ版】のテキスト・レイアウト修正（2枚目の洗練された見た目を再現）
+    // ------------------------------------------
+    @media (max-width: 767px) {
+        left: 32px;       // 左側にスタイリッシュな余白を作る
+        right: 32px;
+        bottom: 12%;      // 下方にバランスよく配置
+        text-align: left; // 左寄せ
+
+        .hero-title-sp {
+            display: block;
+            font-size: 20px;       // 小さめで上品なサイズ
+            line-height: 1.6;      // 行間を広げてエモさを出す
+            letter-spacing: 0.12em; // 文字間を広げて洗練させる
+            font-weight: 500;      // レーザーの光に負けない太さ
+            
+            // サイバーなネオン光の下に、クッキリさせる黒い影をミックス
+            text-shadow: 
+                0 0 10px rgba(0, 240, 255, 0.6),
+                0 2px 4px rgba(0, 0, 0, 0.8); 
+        }
+
+        p {
+            font-size: 11px;       // 英語はかなり小さくして主役を引き立てる
+            letter-spacing: 0.3em; 
+            margin-top: 16px;      
+            margin-bottom: 40px;   // ボタンとの適切な距離
+            color: rgba(255, 255, 255, 0.6); // ほんのり透けさせて洋書風に
+            text-shadow: none;     // シャドウを消してミニマルにする
+        }
+    }
+}
+
+// ==========================================
+// 4. ボタンの設定
+// ==========================================
+.hero-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 40px;
+    width: 260px;
+    height: 64px;
+    border: 1px solid #00F0FF;
+    color: #fff;
+    text-decoration: none;
+    font-family: "Orbitron", sans-serif;
+    font-size: 14px;
+    letter-spacing: .25em;
+    position: relative;
+    overflow: hidden;
+    transition: .4s ease;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 10px rgba(0, 240, 255, .2);
+
+    // 【スマホ版】のボタン設定
+    @media (max-width: 767px) {
+        width: 220px;
+        max-width: none;
+        height: 58px;
+        font-size: 13px;
+        margin-top: 0;
+        transition: opacity .1s ease;
+
+        &:active {
+            opacity: 0.7;
+            box-shadow:
+                0 0 5px #00F0FF,
+                0 0 20px rgba(0, 240, 255, 0.7);
+            transform: translateY(0);
+        }
+    }
+
+    &:hover {
+        background: rgba(0, 240, 255, .08);
+        box-shadow:
+            0 0 10px #00F0FF,
+            0 0 30px rgba(0, 240, 255, .7);
+        transform: translateY(-3px);
+    }
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -120%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(120deg, transparent, rgba(255, 255, 255, .25), transparent);
+        transition: .7s;
+    }
+
+    &:hover::before {
+        left: 120%;
+    }
+}
+
+// ==========================================
+// 5. その他アニメーション・共通設定
+// ==========================================
+@keyframes glow {
+    from {
+        text-shadow:
+            0 0 5px #00F0FF,
+            0 0 10px #00F0FF,
+            0 0 20px #00F0FF;
+    }
+    to {
+        text-shadow:
+            0 0 10px #00F0FF,
+            0 0 20px #00F0FF,
+            0 0 40px #00F0FF,
+            0 0 80px #00F0FF;
+    }
+}
+
+.description {
+    position: relative;
+    padding-bottom: 40px;
+    font-size: 15px;
+    line-height: 2.6;
+    color: rgba(255, 255, 255, .72);
+
+    &::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 120px;
+        height: 1px;
+        background: linear-gradient(90deg, #00F0FF, transparent);
+    }
+}

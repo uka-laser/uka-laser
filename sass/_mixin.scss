@@ -1,0 +1,32 @@
+@use "variables" as v;
+$sp: 768px;
+
+@mixin sp {
+  @media(max-width: $sp) {
+    @content;
+  }
+}
+
+@mixin tab {
+  @media screen and (max-width: 1024px) {
+    @content;
+  }
+}
+
+
+
+// FLEX CENTER
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+
+// NEON TEXT
+@mixin neon-text {
+  text-shadow:
+    0 0 10px #00F0FF,
+    0 0 20px #00F0FF;
+}

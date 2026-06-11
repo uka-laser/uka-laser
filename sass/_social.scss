@@ -1,0 +1,345 @@
+@use "mixin" as m;
+@use "variables" as v;
+
+.social {
+    padding: 140px clamp(24px, 6vw, 100px);
+    background-color: #050505;
+
+    .social-header {
+        max-width: 1200px;
+        margin: 0 auto 60px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+
+        @media (max-width: 768px) {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 24px;
+        }
+    }
+
+    .social-title-group {
+        .en {
+            color: #00F0FF;
+            font-size: 14px;
+            letter-spacing: 0.3em;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        h2 {
+            font-family: "Noto Serif JP", serif; // セリフ体
+            font-size: clamp(40px, 5vw, 64px);
+            color: #fff;
+            margin-bottom: 16px;
+            line-height: 1;
+        }
+
+        .lead {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 16px;
+        }
+    }
+
+    .instagram-btn {
+        background-color: #73e7ef;
+        color: #0d1112;
+        padding: 16px 32px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: 0.3s;
+
+        &:hover {
+            opacity: 0.9;
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(115, 231, 239, 0.3);
+            /* ボタンも少しネオン発光を追加 */
+        }
+    }
+}
+
+.social-arrow {
+    display: none;
+
+    @media (max-width: 768px) {
+        display: flex;
+    }
+}
+
+/* GRID */
+.social-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding-bottom: 10px;
+
+
+    @media (max-width:768px) {
+
+        display: flex;
+        overflow-x: auto;
+        gap: 12px;
+        padding-left: 16px;
+        padding-right: 0;
+
+        flex-wrap: nowrap;
+
+        scroll-snap-type: x mandatory;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+
+    }
+}
+
+/* CARD */
+.instagram-card {
+    display: block;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: 0.4s ease;
+    /* 少し滑らかに動くよう微調整 */
+
+
+    @media (max-width: 768px) {
+
+        flex: 0 0 58%;
+        scroll-snap-align: start;
+
+
+    }
+
+    /* マウスホバー時の全体の連動動き */
+    &:hover {
+        border-color: rgba(0, 240, 255, 0.5);
+        background: rgba(255, 255, 255, 0.05);
+        transform: translateY(-4px);
+
+
+        .thumb-box {
+            img {
+                transform: scale(1.05);
+                /* 画像をじわっと拡大 */
+                filter: brightness(0.4);
+                /* 画像を暗くしてボタンを目立たせる */
+            }
+
+            .play-icon {
+                opacity: 1;
+                /* フワッと表示 */
+                transform: translate(-50%, -50%) scale(1);
+                /* ポンと元の大きさに */
+            }
+        }
+    }
+
+    .card-header {
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+        .user-icon-wrap {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 1px solid #00F0FF;
+            overflow: hidden;
+            background: #222;
+        }
+
+        .user-name {
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+        }
+    }
+
+    .thumb-box {
+        position: relative;
+        aspect-ratio: 4 / 5;
+        overflow: hidden;
+        background: #000;
+
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease, filter 0.5s ease;
+
+        }
+
+
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.7);
+            width: 54px;
+            height: 54px;
+            background: rgba(0, 240, 255, 0.15);
+            border: 2px solid #00F0FF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+
+            i {
+                font-size: 16px;
+                color: #fff;
+                margin-left: 3px;
+                text-shadow: 0 0 10px rgba(0, 240, 255, 0.8);
+            }
+        }
+    }
+}
+
+@media(max-width:768px) {
+
+    .social-slider-wrap {
+        position: relative;
+        padding-bottom: 70px;
+    }
+
+    .social-arrow {
+
+        display: flex;
+
+        position: absolute;
+
+        top: auto;
+        bottom: 10px;
+
+        width: 40px;
+        height: 40px;
+
+        border-radius: 50%;
+
+        border: 1px solid rgba(0, 240, 255, .3);
+
+        background: rgba(8, 14, 26, .85);
+
+        backdrop-filter: blur(10px);
+
+        justify-content: center;
+        align-items: center;
+
+        cursor: pointer;
+
+        transition: .3s ease;
+
+        z-index: 20;
+    }
+
+    .social-arrow span {
+
+        width: 8px;
+        height: 8px;
+
+        border-top: 2px solid #fff;
+        border-right: 2px solid #fff;
+    }
+
+    .social-arrow:hover {
+
+        border-color: #00F0FF;
+
+        box-shadow:
+            0 0 20px rgba(0, 240, 255, .5);
+    }
+
+    .prev-social {
+
+        left: calc(50% - 65px);
+    }
+
+    .prev-social span {
+
+        transform: rotate(-135deg);
+    }
+
+    .next-social {
+
+        right: calc(50% - 65px);
+    }
+
+    .next-social span {
+
+        transform: rotate(45deg);
+    }
+
+}
+
+.social-navigation {
+
+    display: none;
+}
+
+@media (max-width:768px) {
+
+    .social-navigation {
+
+        display: flex;
+
+        justify-content: center;
+
+        gap: 50px;
+
+        margin-top: 24px;
+    }
+
+    .social-nav-btn {
+
+        width: 40px;
+        height: 40px;
+
+        border-radius: 50%;
+
+        border: 1px solid rgba(0, 240, 255, .3);
+
+        background: rgba(8, 14, 26, .85);
+
+        backdrop-filter: blur(10px);
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        transition: .3s ease;
+
+        cursor: pointer;
+    }
+
+    .social-nav-btn:hover {
+
+        border-color: #00F0FF;
+
+        box-shadow:
+            0 0 20px rgba(0, 240, 255, .5);
+    }
+
+    .social-nav-btn i {
+
+        font-size: 14px;
+        color: #fff;
+    }
+}

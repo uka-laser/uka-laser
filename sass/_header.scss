@@ -1,0 +1,312 @@
+@use "mixin" as m;
+@use "variables" as v;
+
+header {
+
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 80px;
+
+  padding: 0 60px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  background: rgba(0, 0, 0, 0.7);
+
+  backdrop-filter: blur(10px);
+
+  border-bottom: 1px solid v.$border-color;
+
+  z-index: 1000;
+
+  @include m.sp {
+
+    height: 70px;
+
+    padding: 0 20px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  #about {
+    scroll-margin-top: 120px;
+  }
+
+  /* ======================
+  LOGO
+  ====================== */
+
+  .logo {
+
+    position: relative;
+
+    z-index: 2000;
+
+    h1 {
+
+      font-size: 28px;
+
+      font-weight: 300;
+
+      letter-spacing: 0.2em;
+
+      color: v.$main-color;
+
+      @include m.neon-text;
+
+      @include m.sp {
+
+        font-size: 20px;
+      }
+    }
+  }
+
+  /* ======================
+  PC NAV
+  ====================== */
+
+  .nav {
+
+    margin-left: auto;
+    white-space: nowrap;
+
+    @include m.tab {
+
+      display: none;
+    }
+
+    .nav-list {
+
+      display: flex;
+      gap: 48px;
+
+      li {
+
+        margin-left: 0;
+      }
+
+      a {
+
+        font-size: 14px;
+
+        letter-spacing: 0.2em;
+
+        transition: 0.3s;
+
+        &:hover {
+
+          color: v.$main-color;
+
+          @include m.neon-text;
+        }
+      }
+    }
+  }
+
+  /* ======================
+  HAMBURGER
+  ====================== */
+
+  .hamburger {
+
+    display: none;
+
+    width: 40px;
+    height: 40px;
+
+    position: relative;
+
+    background: transparent;
+
+    border: none;
+
+    cursor: pointer;
+
+    z-index: 2000;
+
+    transition: .3s;
+
+    @include m.tab {
+
+      display: block;
+    }
+
+    span {
+
+      position: absolute;
+
+      left: 0;
+
+      width: 100%;
+      height: 2px;
+
+      background: #fff;
+
+      border-radius: 999px;
+
+      transition: .3s;
+    }
+
+    span:nth-child(1) {
+
+      top: 10px;
+    }
+
+    span:nth-child(2) {
+
+      top: 19px;
+    }
+
+    span:nth-child(3) {
+
+      top: 28px;
+    }
+
+    &.active {
+
+      box-shadow:
+        0 0 12px rgba(255, 255, 255, .3);
+
+      border-radius: 50%;
+
+      span:nth-child(1) {
+
+        top: 19px;
+
+        transform: rotate(45deg);
+      }
+
+      span:nth-child(2) {
+
+        opacity: 0;
+      }
+
+      span:nth-child(3) {
+
+        top: 19px;
+
+        transform: rotate(-45deg);
+      }
+    }
+  }
+
+  /* ======================
+  SP MENU
+  ====================== */
+
+  .sp-menu {
+
+    transform: translateX(20px);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition: .3s;
+
+    position: fixed;
+
+    top: 78px;
+    right: 20px;
+    left: auto;
+
+    width: 200px;
+
+    padding: 18px 0;
+
+    background: rgba(0, 0, 0, 0.88);
+    box-shadow:
+      0 10px 40px rgba(0, 0, 0, 0.5);
+
+    border:
+      1px solid rgba(255, 255, 255, 0.12);
+
+    backdrop-filter: blur(20px);
+
+    border:
+      1px solid rgba(255, 255, 255, 0.08);
+
+    border-radius: 20px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(-10px);
+
+    transition:
+      opacity .3s,
+      transform .3s,
+      visibility .3s;
+
+    z-index: 1500;
+
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .5);
+    }
+
+    @include m.sp {
+
+      top: 70px;
+
+      right: 20px;
+
+      left: auto;
+
+      width: 190px;
+    }
+
+    a {
+
+      width: 100%;
+
+      padding: 14px 24px;
+
+      font-size: 13px;
+
+      letter-spacing: .18em;
+
+      color: #fff;
+
+      transition: .3s;
+
+      position: relative;
+
+      &:hover {
+
+        background: rgba(255, 255, 255, 0.05);
+
+        color: v.$main-color;
+
+        @include m.neon-text;
+      }
+    }
+
+    &.active {
+
+      opacity: 1;
+
+      visibility: visible;
+
+      transform: translateY(0);
+    }
+  }
+}

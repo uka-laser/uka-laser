@@ -1,0 +1,371 @@
+@use "mixin" as m;
+@use "variables" as v;
+
+/* ======================
+OFFER
+====================== */
+
+.offer {
+
+    padding: 140px clamp(24px, 6vw, 100px);
+
+    background: #050505;
+
+    color: #fff;
+
+    @include m.sp {
+
+        padding: 110px 20px;
+    }
+}
+
+/* ======================
+HEADER
+====================== */
+
+.offer-header {
+
+    text-align: center;
+
+    margin-bottom: 80px;
+
+    @include m.sp {
+
+        margin-bottom: 56px;
+    }
+
+    .en {
+
+        font-size: 14px;
+
+        letter-spacing: 0.4em;
+
+        color: #00F0FF;
+
+        margin-bottom: 24px;
+
+        font-weight: 600;
+
+        @include m.sp {
+
+            font-size: 11px;
+
+            letter-spacing: .3em;
+
+            margin-bottom: 16px;
+        }
+    }
+
+    h2 {
+
+        font-size: clamp(32px, 4.5vw, 52px);
+
+        line-height: 1.2;
+
+        font-weight: 500;
+
+        margin-bottom: 28px;
+
+        letter-spacing: 0.05em;
+
+        @include m.sp {
+
+            font-size: 20px;
+
+            margin-bottom: 20px;
+        }
+    }
+
+    .offer-lead {
+
+        font-size: 16px;
+
+        line-height: 1.8;
+
+        color: rgba(255, 255, 255, 0.8);
+
+        @include m.sp {
+
+            font-size: 13px;
+
+            line-height: 1.9;
+        }
+
+        .pc-only {
+
+            display: block;
+
+            @include m.sp {
+
+                display: none;
+            }
+        }
+    }
+}
+
+/* ======================
+GRID
+====================== */
+
+.offer-grid {
+
+    max-width: 1240px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 32px;
+
+    @media (max-width: 1024px) {
+
+        gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+
+        grid-template-columns: 1fr;
+
+        max-width: 500px;
+    }
+}
+
+/* ======================
+CARD & ANIMATION
+====================== */
+
+.offer-card {
+
+    position: relative;
+
+    padding: 60px 40px;
+
+    background: rgba(255, 255, 255, 0.03);
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    border-radius: 12px;
+
+    text-align: center;
+
+    opacity: 0;
+
+    transform: translateY(40px);
+
+    transition:
+        opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+        transform 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+        background 0.4s ease,
+        border-color 0.4s ease;
+
+    @media (max-width: 900px) {
+
+        padding: 50px 30px;
+    }
+
+    @include m.sp {
+
+        padding: 42px 24px;
+    }
+
+    &.show {
+
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+
+    &:nth-child(1) {
+
+        transition-delay: 0.1s;
+    }
+
+    &:nth-child(2) {
+
+        transition-delay: 0.3s;
+    }
+
+    &:nth-child(3) {
+
+        transition-delay: 0.5s;
+    }
+
+    @media (max-width: 900px) {
+
+        &:nth-child(1) {
+
+            transition-delay: 0.1s;
+        }
+
+        &:nth-child(2) {
+
+            transition-delay: 0.2s;
+        }
+
+        &:nth-child(3) {
+
+            transition-delay: 0.3s;
+        }
+    }
+
+    &:hover {
+
+        background: rgba(255, 255, 255, 0.05);
+
+        border-color: rgba(0, 240, 255, 0.3);
+
+        transform: translateY(-12px);
+
+        transition-delay: 0s !important;
+    }
+
+    h3 {
+
+        font-size: 18px;
+
+        font-weight: 400;
+
+        color: #fff;
+
+        margin-bottom: 16px;
+
+        @include m.sp {
+
+            font-size: 16px;
+
+            line-height: 1.6;
+        }
+    }
+}
+
+/* ======================
+LIMITED TAG
+====================== */
+
+.limited {
+
+    position: absolute;
+
+    top: 30px;
+    right: 30px;
+
+    padding: 4px 10px;
+
+    border-radius: 6px;
+
+    background: #73e7ef;
+
+    color: #0d1112;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.05em;
+
+    @include m.sp {
+
+        top: 20px;
+        right: 20px;
+
+        font-size: 9px;
+    }
+}
+
+/* ======================
+ICON
+====================== */
+
+.offer-icon {
+
+    width: 80px;
+    height: 80px;
+
+    margin: 0 auto 30px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.03);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    border-radius: 20px;
+
+    @include m.sp {
+
+        width: 68px;
+        height: 68px;
+
+        margin-bottom: 24px;
+
+        border-radius: 16px;
+    }
+
+    svg {
+
+        width: 32px;
+        height: 32px;
+
+        stroke: #00F0FF;
+
+        stroke-width: 1.5;
+
+        @include m.sp {
+
+            width: 26px;
+            height: 26px;
+        }
+    }
+}
+
+/* ======================
+HIGHLIGHT & TEXT
+====================== */
+
+.offer-highlight {
+
+    font-size: 26px;
+
+    font-weight: 700;
+
+    color: #00F0FF;
+
+    margin-bottom: 24px;
+
+    letter-spacing: 0.02em;
+
+    @include m.sp {
+
+        font-size: 22px;
+
+        margin-bottom: 18px;
+    }
+}
+
+.offer-text {
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    color: rgba(255, 255, 255, 0.7);
+
+    text-align: left;
+
+    max-width: 240px;
+
+    margin: 0 auto;
+
+    @include m.sp {
+
+        font-size: 13px;
+
+        line-height: 1.8;
+    }
+}

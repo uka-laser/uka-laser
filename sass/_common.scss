@@ -1,0 +1,100 @@
+@use "mixin" as m;
+@use "variables" as v;
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #050505;
+    color: white;
+    font-family: sans-serif;
+}
+
+img {
+    width: 100%;
+    display: block;
+}
+
+section {
+    padding: 100px 40px;
+}
+
+a {
+    color: white;
+    text-decoration: none;
+}
+
+li {
+    list-style: none;
+}
+
+.fade {
+    opacity: 0;
+    transform: translateY(60px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+.fade.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.loading-logo {
+
+    font-family: 'Montserrat', sans-serif;
+
+    font-weight: 200;
+
+    letter-spacing: 0.35em;
+
+    text-transform: uppercase;
+
+    color: #00f6ff;
+
+    text-shadow:
+        0 0 10px rgba(0, 246, 255, .9),
+        0 0 20px rgba(0, 246, 255, .7),
+        0 0 40px rgba(0, 246, 255, .5),
+        0 0 80px rgba(0, 246, 255, .3);
+
+}
+
+.loading-logo {
+
+    opacity: 0;
+
+    animation: glowIn 1.8s ease forwards;
+
+}
+
+@keyframes glowIn {
+
+    0% {
+        opacity: 0;
+        filter: blur(12px);
+    }
+
+    100% {
+        opacity: 1;
+        filter: blur(0);
+    }
+
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}

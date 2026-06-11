@@ -1,0 +1,52 @@
+@use "mixin" as m;
+@use "variables" as v;
+
+#loading {
+    position: fixed;
+    inset: 0;
+    background: #000;
+
+    z-index: 9999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transition: opacity .8s ease;
+}
+
+.loading-logo span {
+    color: #fff;
+    font-size: 42px;
+    letter-spacing: .4em;
+    display: inline-block;
+    white-space: nowrap;
+
+    animation: glow 2s infinite;
+
+
+    @media (max-width: 767px) {
+        font-size: clamp(24px, 6vw, 36px);
+        letter-spacing: .2em; //
+    }
+    
+}
+
+@keyframes glow {
+
+    0% {
+        opacity: .3;
+    }
+
+    50% {
+        opacity: 1;
+        text-shadow:
+            0 0 10px #00ffff,
+            0 0 30px #00ffff;
+    }
+
+    100% {
+        opacity: .3;
+    }
+
+}
